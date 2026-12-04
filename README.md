@@ -131,6 +131,7 @@ The five contracts are deployed on Stellar Testnet — see [TESTNET.md](./TESTNE
 ## Documentation
 
 - [TESTNET.md](./TESTNET.md) — deploying all five contracts to Stellar Testnet with the Stellar CLI
+- [EVENTS.md](./EVENTS.md) — every contract event, its topics and payload order, and a worked indexer example
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — development setup, code style, how to add a crate
 - [SECURITY.md](./SECURITY.md) — vulnerability reporting and threat model
 - [SUPPORT.md](./SUPPORT.md) — where to ask questions

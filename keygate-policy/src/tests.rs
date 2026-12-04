@@ -461,6 +461,12 @@ fn transfer_admin_requires_both_the_old_and_the_new_admin() {
     );
 }
 
+// --- randomised invariants --------------------------------------------------
+
+/// Seeded property-style tests: random rule sets and requests, asserted against
+/// the invariants `evaluate` promises.
+mod property;
+
 // --- storage TTLs -----------------------------------------------------------
 //
 // Same retention rule as the registry: a rule or setting that is still in use

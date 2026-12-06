@@ -3,6 +3,8 @@
 
 extern crate std;
 
+mod property;
+
 use soroban_sdk::{
     contract, contracterror, contractimpl, contracttype, panic_with_error,
     testutils::{Address as _, Ledger as _},

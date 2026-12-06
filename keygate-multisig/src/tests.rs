@@ -13,6 +13,8 @@
 // back a `std::vec::Vec`.
 extern crate std;
 
+mod property;
+
 use soroban_sdk::{
     contract, contractimpl, contracttype, symbol_short,
     testutils::{

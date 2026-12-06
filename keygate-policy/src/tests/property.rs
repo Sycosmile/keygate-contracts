@@ -212,18 +212,19 @@ fn no_matching_rule_yields_the_configured_default() {
                     continue;
                 }
                 let got = world.evaluate(request);
+                // The test host keeps only the events of the most recent
+                // top-level call, so it must be read before any other
+                // contract call; an empty list right after `evaluate` means
+                // the read path published nothing.
+                let events = world.f.env.events().all().len();
 
                 assert_eq!(
                     got,
                     default == Effect::Allow && world.capability(request),
                     "seed {seed:#x} case {case}: no-rule request {request:?} ignored the default"
                 );
-                // The test host keeps only the events of the most recent
-                // top-level call, so an empty list right after `evaluate`
-                // means the read path published nothing.
                 assert_eq!(
-                    world.f.env.events().all().len(),
-                    0,
+                    events, 0,
                     "seed {seed:#x} case {case}: evaluate published an event"
                 );
             }
@@ -431,6 +432,9 @@ fn evaluate_is_deterministic_and_leaves_no_trace() {
                 let first = world.evaluate(request);
                 let second = world.evaluate(request);
                 let third = world.evaluate(request);
+                // Read the event stream before any other contract call resets
+                // it on the test host.
+                let events = world.f.env.events().all().len();
 
                 assert_eq!(
                     first, second,
@@ -454,8 +458,8 @@ fn evaluate_is_deterministic_and_leaves_no_trace() {
                     world.f.policy_client().default_effect(),
                     "seed {seed:#x} case {case}: evaluate changed the default effect"
                 );
-                assert!(
-                    world.f.env.events().all().is_empty(),
+                assert_eq!(
+                    events, 0,
                     "seed {seed:#x} case {case}: evaluate published an event"
                 );
             }

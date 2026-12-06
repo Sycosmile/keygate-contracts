@@ -9,6 +9,8 @@
 // back a `std::vec::Vec`.
 extern crate std;
 
+mod property;
+
 use soroban_sdk::{
     testutils::{
         storage::Persistent as _, Address as _, AuthorizedFunction, AuthorizedInvocation,
